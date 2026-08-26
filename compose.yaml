@@ -1,0 +1,15 @@
+# Host network so 127.0.0.1 in Caddyfile is this Linux box.
+services:
+  demo:
+    image: python:3-alpine
+    command: ["python", "/app/demo.py"]
+    volumes:
+      - ./demo.py:/app/demo.py:ro
+    network_mode: host
+  caddy:
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    network_mode: host
+    depends_on:
+      - demo
